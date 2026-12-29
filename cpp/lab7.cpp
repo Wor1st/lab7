@@ -315,8 +315,19 @@ int main(int argc, char* argv[]) {
         std::cout << "Задания 1-5 — основные; задание 6 — вариант 2.\n";
         return 0;
     }
+    if (argc != 2) {
+        std::cout << "Ошибка: укажите ровно один номер задания.\n";
+        return 2;
+    }
     try {
-        return run_task(std::stoi(argv[1]));
+        std::size_t parsed = 0;
+        const std::string argument = argv[1];
+        const int task_number = std::stoi(argument, &parsed);
+        if (parsed != argument.size()) {
+            std::cout << "Ошибка: номер задания должен быть целым числом.\n";
+            return 2;
+        }
+        return run_task(task_number);
     } catch (const std::exception&) {
         std::cout << "Ошибка: номер задания должен быть целым числом.\n";
         return 2;

@@ -158,6 +158,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
         print("Использование: py python/lab7.py <номер задания 1–6>")
         print("Задания 1–5 — основные; задание 6 — вариант 2.")
         return 0
+    if len(args) != 1:
+        print("Ошибка: укажите ровно один номер задания.")
+        return 2
     try:
         task_number = int(args[0])
     except ValueError:
